@@ -1,0 +1,124 @@
+/* Minimal styles for LogoLoop - spinner animation removed */
+
+/* Support both hyphen and camelCase class naming in case the TSX uses either */
+.logo-loop,
+.logoLoop {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+/* Basic sizing for any SVG or image inside the logo */
+.logo-loop img,
+.logo-loop svg,
+.logoLoop img,
+.logoLoop svg {
+	width: 40px;
+	height: 40px;
+	display: block;
+}
+
+/* Removed rotating animation to eliminate the loading/spinner icon */
+
+/* Small responsive tweak */
+@media (max-width: 480px) {
+	.logo-loop img,
+	.logo-loop svg,
+	.logoLoop img,
+	.logoLoop svg {
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* Basic LogoLoop styling */
+
+.logoloop {
+  --logoloop-gap: 32px;
+  --logoloop-logoHeight: 28px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.logoloop__track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  will-change: transform;
+}
+
+.logoloop__list {
+  display: flex;
+  flex-direction: row;
+  gap: var(--logoloop-gap);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+.logoloop__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--logoloop-logoHeight);
+}
+
+.logoloop__item img {
+  height: var(--logoloop-logoHeight);
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.logoloop__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoloop--vertical .logoloop__track {
+  flex-direction: column;
+}
+
+.logoloop--fade::before,
+.logoloop--fade::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--logoloop-fadeColor, rgba(255,255,255,1)), rgba(255,255,255,0));
+}
+
+.logoloop--fade::after {
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.logoloop--fade::before {
+  left: 0;
+}
+
+/* optional scale on hover */
+.logoloop--scale-hover .logoloop__item img {
+  transition: transform 150ms ease;
+}
+.logoloop--scale-hover .logoloop__item:hover img {
+  transform: scale(1.06);
+}
+
+/* make sure the lists don't wrap in weird ways */
+.logoloop__list {
+  white-space: nowrap;
+}
+
+/* small responsive tweaks */
+@media (max-width: 640px) {
+  .logoloop__item img {
+    height: calc(var(--logoloop-logoHeight) * 0.9);
+  }
+}
